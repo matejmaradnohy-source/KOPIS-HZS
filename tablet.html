@@ -1,0 +1,80 @@
+<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tablet GINA – KOPIS</title>
+<style>
+body{margin:0;padding:20px;background:#14202e;color:#fff;font:18px system-ui,sans-serif}
+body.alarm{background:#a4161a}
+select,input,button{font:inherit;padding:14px;border-radius:6px;border:0;margin:4px 0}
+button{background:#ffd60a;color:#14202e;font-weight:700}
+#setup input,#setup select,#setup button{display:block;width:100%;box-sizing:border-box;max-width:420px}
+h1{font-size:clamp(34px,8vw,76px);margin:.3em 0;overflow-wrap:anywhere}
+h2{margin:.2em 0;color:#ffd60a}
+#popis{white-space:pre-wrap}
+#tl button{font-size:24px;margin-right:8px}
+#mapa{width:100%;height:50vh;border:0;border-radius:8px}
+[hidden]{display:none!important}
+</style>
+<div id="setup">
+ <h2>Tablet vozidla</h2>
+ <input id="token" type="password" placeholder="Token (GINA_TOKEN)">
+ <button id="load">Načíst vozidla</button>
+ <select id="voz" hidden></select>
+ <button id="start" hidden>Zapnout tablet</button>
+</div>
+<div id="app" hidden>
+ <div><b id="kdo"></b> <span id="stav"></span></div>
+ <h1 id="adresa"></h1><h2 id="typ"></h2><p id="popis"></p>
+ <iframe id="mapa" title="Mapa události" hidden></iframe>
+ <div id="tl"><button data-s="1">1 Výjezd</button><button data-s="2">2 Na místě</button><button data-s="3">3 Lokalizace</button><button data-s="4">4 Likvidace</button><button data-s="5">5 Odjezd z místa</button><button data-s="6">6 Na základně</button><button data-s="7">7 Pohotovost</button></div>
+ <p id="chyba" role="alert"></p>
+ <button id="reset">Změnit vozidlo</button>
+</div>
+<script>
+const $=id=>document.getElementById(id), NAZVY={1:'Výjezd',2:'Na místě',3:'Lokalizace',4:'Likvidace',5:'Odjezd z místa',6:'Na základně',7:'Pohotovost'};
+let token=localStorage.token||'', auto=localStorage.auto||'', posledni=null, audio, casovac;
+$('token').value=token;
+async function api(data){
+  const r=await fetch('/api/gina/',{method:data?'POST':'GET',headers:{authorization:'Bearer '+token},body:data&&JSON.stringify(data)});
+  const j=await r.json(); if(!r.ok) throw Error(j.error); return j;
+}
+function ton(f,t){const o=audio.createOscillator();o.frequency.value=f;o.connect(audio.destination);o.start(audio.currentTime+t);o.stop(audio.currentTime+t+.3)}
+function gong(){[0,1,2].forEach(i=>{ton(880,i*.8);ton(660,i*.8+.35)});navigator.vibrate?.([500,200,500])}
+function ukaz(d){
+  const v=d.vehicles.find(x=>x.id===auto); if(!v) throw Error('Vozidlo nenalezeno');
+  const u=d.incidents.find(x=>x.id===v.incident);
+  $('kdo').textContent=auto; $('stav').textContent=', stav: '+(NAZVY[v.status]||v.status);
+  $('adresa').textContent=u?u.adresa:'Čekám na výjezd';
+  $('typ').textContent=u?[u.typ,u.podtyp].filter(Boolean).join(', '):'';
+  $('popis').textContent=u?u.popis:'';
+  $('tl').hidden=!u;
+  const src=u?'https://maps.google.com/maps?hl=cs&z=16&output=embed&q='+encodeURIComponent(u.adresa+', Praha'):'';
+  if($('mapa').dataset.src!==src){$('mapa').dataset.src=src;$('mapa').src=src||'about:blank';$('mapa').hidden=!src}
+  if(u&&u.id!==posledni){gong();document.body.className='alarm';document.title='POPLACH '+u.id+' – '+u.adresa}
+  if(!u){document.body.className='';document.title='Tablet GINA – KOPIS'}
+  posledni=u?u.id:null;
+}
+async function obnov(){
+  try{ukaz(await api());$('chyba').textContent=''}
+  catch(e){$('chyba').textContent='Bez spojení s KOPIS: '+e.message}
+  casovac=setTimeout(obnov,3000);
+}
+$('load').onclick=async()=>{
+  token=$('token').value.trim();
+  try{
+    const d=await api(); localStorage.token=token;
+    $('voz').replaceChildren(...d.vehicles.map(v=>new Option(v.id,v.id,false,v.id===auto)));
+    $('voz').hidden=$('start').hidden=false;
+  }catch(e){alert(e.message)}
+};
+$('start').onclick=()=>{
+  auto=localStorage.auto=$('voz').value; audio=audio||new AudioContext(); audio.resume();
+  navigator.wakeLock?.request('screen').catch(()=>{});
+  $('setup').hidden=true; $('app').hidden=false; obnov();
+};
+if(token&&auto&&navigator.userAgent.includes('Electron')){$('voz').replaceChildren(new Option(auto));$('start').click()}
+$('tl').onclick=async e=>{
+  const s=Number(e.target.dataset.s); if(!s) return;
+  document.body.className='';
+  try{await api({vehicle:auto,status:s});ukaz(await api())}catch(err){$('chyba').textContent=err.message}
+};
+$('reset').onclick=()=>{clearTimeout(casovac);posledni=null;document.body.className='';$('app').hidden=true;$('setup').hidden=false};
+</script>

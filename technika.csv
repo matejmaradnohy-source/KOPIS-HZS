@@ -1,0 +1,42 @@
+volaci_znak,typ,vozidlo,stanice,umisteni,poznamka
+PAA 131,CAS 20/4000/240-S1T,Scania,CHS1 (Station 1),přední vjezdy,
+PAA 132,CAS 20/4000/240-S1T,Scania,CHS1 (Station 1),přední vjezdy,
+PAA 133,CAS 30/9000/540-S3VH,Tatra Force,CHS1 (Station 1),přední vjezdy,
+PAA 134,AZ 40-S1Z,Scania,CHS1 (Station 1),přední vjezdy,
+PAA 135,RZA-L2T,Range Rover Defender,CHS1 (Station 1),přední vjezdy,
+PAA 136,TA-L2R,Iveco,CHS1 (Station 1),přední vjezdy,
+PAA 137,First Responder,Volkswagen Crafter,CHS1 (Station 1),vjezdy 137-142,
+PAA 138,TACHP-M1V,Iveco,CHS1 (Station 1),vjezdy 137-142,
+PAA 139,TA-L2CH,Mercedes-Benz Sprinter,CHS1 (Station 1),vjezdy 137-142,
+PAA 140,VYA 20-S2V,Tatra Force,CHS1 (Station 1),vjezdy 137-142,
+PAA 141,AP 42-S1Z,Scania,CHS1 (Station 1),vjezdy 137-142,
+PAA 142,VEA-L1Z,Mercedes-Benz Sprinter,CHS1 (Station 1),vjezdy 137-142,
+PAA 143,Čtyřkolka,Polaris,CHS1 (Station 1),přední vjezdy,sdílí stání s PAA 135
+PAA 144,UA-L3Z,Volkswagen Amarok,CHS1 (Station 1),staniční vozidla,
+PAA 145,UA-L3Z,Volkswagen Amarok,CHS1 (Station 1),staniční vozidla,
+PAA 146,TM,Škoda Kodiaq RS II,CHS1 (Station 1),podzemní garáže,
+PAA 147,Dokumentarista,Škoda Kodiaq Selection II,CHS1 (Station 1),podzemní garáže,
+PAA 148,VEA-L2V,Škoda Kodiaq RS II,CHS1 (Station 1),podzemní garáže,
+PAA 149,VEA-L3V,Volkswagen Amarok,CHS1 (Station 1),podzemní garáže,ŘD
+PAA 150,VEA-L2V,Škoda Kodiaq Laurin & Klement II,CHS1 (Station 1),podzemní garáže,KŘ
+PAA 151,Osobní nepolepené,Jeep Grand Cherokee,CHS1 (Station 1),podzemní garáže,KŘ
+PAA 161,VEA-L2V,Škoda Kodiaq RS II,CHS1 (Station 1),podzemní garáže,
+PAA 162,VEA-L2V,Škoda Kodiaq RS II,CHS1 (Station 1),podzemní garáže,
+PAA 163,VEA-L2V,Škoda Kodiaq Laurin & Klement II,CHS1 (Station 1),podzemní garáže,
+PAA 164,VA-L2V,Škoda Kodiaq Selection II,CHS1 (Station 1),podzemní garáže,
+PAA 165,VA-L2V,Škoda Kodiaq Selection II,CHS1 (Station 1),podzemní garáže,
+PAA 166,VA-L2V,Škoda Kodiaq Selection II,CHS1 (Station 1),podzemní garáže,
+PAA 167,VYA-L1Z,Toyota Hilux,CHS1 (Station 1),podzemní garáže,
+PAA 168,KHA-L1V,Iveco,CHS1 (Station 1),podzemní garáže,
+PAA 169,UA-L2T,Iveco,CHS1 (Station 1),podzemní garáže,lezecká skupina
+PAA 170,PLHA 540-L1Z,Iveco,CHS1 (Station 1),podzemní garáže,
+PAA 171,DA-L1R,Iveco,CHS1 (Station 1),podzemní garáže,
+PAA 172,DA-L1Z,Iveco,CHS1 (Station 1),podzemní garáže,
+PAA 282,CAS 20/4000/240-S2T,Tatra Terra,Stanice 3,vjezdy,
+PAA 283,RZA-L2T,Range Rover Defender,Stanice 3,vjezdy,
+PAA 284,Čtyřkolka,Polaris,Stanice 3,vjezdy,sdílí stání s PAA 283
+PAA 285,UA-L3Z,Volkswagen Amarok,Stanice 3,staniční vozidlo,
+PAA 287,CAS 30/9000/540-S3VH,Tatra Force,Stanice 3,vjezdy,
+PAA 301,BUS,Iveco Crossway LINE 12M,Budova 3042 (katastr 304),garáž,
+PAA 302,ANK-S1,Scania,Budova 3042 (katastr 304),garáž,
+PAA 303,MOS-L1Z,MAN,Budova 3042 (katastr 304),garáž,
